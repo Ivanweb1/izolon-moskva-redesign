@@ -477,7 +477,11 @@ select.field { appearance: none; padding-right: 44px; background: var(--white) u
 .footer__docs { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-bottom: 28px; font-size: 13px; line-height: 1.4; }
 .footer__docs a { color: var(--on-dark); text-decoration: underline; text-decoration-color: var(--line-dark); text-underline-offset: 3px; transition: color .2s, text-decoration-color .2s; }
 .footer__docs a:hover { color: var(--white); text-decoration-color: var(--white); }
+.footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap; }
 .footer__copy { margin: 0; font-size: 13px; color: var(--on-dark-2); }
+.footer__dev { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 500; color: var(--on-dark); opacity: .82; white-space: nowrap; transition: opacity .2s, color .2s; }
+.footer__dev:hover { opacity: 1; color: var(--white); }
+.footer__dev img { height: 20px; width: auto; flex-shrink: 0; }
 
 /* ── Модальные окна ── */
 .modal, .lightbox { border: 0; padding: 0; color: var(--ink); }
