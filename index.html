@@ -5,27 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Весь спектр ИЗОЛОН и ИЗОФОМ в наличии!</title>
+<meta name="description" content="Сшитый пенополиэтилен ИЗОЛОН, ИЗОФОМ, ЭВА в наличии на складе в Москве. Отгрузка в течение часа, розница от рулона и опт, от 100 руб/м².">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=25">
-<script>
-  // Нет нового фото — подставить фото со старого сайта (data-fallback) или показать заглушку с именем файла
-  function ph(i){var f=i.dataset.fallback;if(f&&i.getAttribute('src')!==f){i.src=f;i.parentNode.classList.add('is-old')}else{i.onerror=null;i.parentNode.classList.add('is-empty')}}
-</script>
+<link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
 
 <header class="header">
   <div class="container header__row">
-    <!-- Логотип сайта без изменений: шрифт Iskra, #4557A4, иконка рулона из оригинального спрайта -->
     <a class="logo" href="#" aria-label="Сшитый пенополиэтилен">
       <span>Сшитый</span>
       <img class="logo__icon" src="assets/logo-roll.png" alt="" width="39" height="33">
       <span>Пенополиэтилен</span>
     </a>
 
-    <!-- Короткое меню в строке (≥1100px), полное — по бургеру -->
     <nav class="hnav" aria-label="Разделы">
       <a href="#catalog">Каталог</a>
       <a href="sfery-primeneniya.html">Сферы применения</a>
@@ -44,7 +39,6 @@
     <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
   </div>
 
-  <!-- Меню по бургеру на всех экранах: шапка — только логотип, телефон и одна кнопка -->
   <div class="drawer">
     <div class="container">
       <nav class="drawer__nav" aria-label="Меню">
@@ -67,11 +61,9 @@
 
 <main>
   <section class="hero">
-    <!-- Фон: слайдер assets/hero-1.jpg … hero-4.jpg (промпты в PHOTO-PROMPT.md).
-         Рулон в центре кадра, кадр сдвинут вправо — рулон стоит справа от заголовка. -->
     <figure class="hero__media" aria-label="Фото продукции">
       <div class="slider" aria-roledescription="carousel">
-        <div class="slider__track"></div>
+        <div class="slider__track"><img class="slider__slide is-active" src="assets/hero-1.jpg" alt="Рулон сшитого пенополиэтилена на складе" fetchpriority="high"></div>
       </div>
     </figure>
 
@@ -84,7 +76,6 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
       </div>
-      <!-- Цена — «торец рулона»: слои материала по спирали, цена в центре -->
       <p class="roll-tag">
         <svg class="roll-tag__rings" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="88" class="r2"/>
@@ -105,7 +96,6 @@
       </div>
     </div>
 
-    <!-- «Срез»: слои материала как фирменный мотив + характеристики ИЗОЛОН ППЭ из каталога сайта -->
     <div class="cut">
       <div class="cut__layers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
       <div class="container cut__row">
@@ -128,10 +118,8 @@
     <div class="container">
       <h2 class="sec__title usage__title"><span class="usage__kicker">Сшитый пенополиэтилен (ППЭ) Изолон, Изофом,</span> Идеально применяется&nbsp;как:</h2>
       <div class="usage__grid">
-        <!-- Фото: assets/photos/usage-house.jpg 1:1 (промпт в PHOTO-PROMPTS.md) -->
-        <figure class="ph usage__media" data-file="photos/usage-house.jpg">
-          <img src="assets/photos/usage-house.jpg" alt="Разрез дома: где работает изоляция из сшитого пенополиэтилена" loading="lazy" onerror="ph(this)">
-          <!-- Точки на разрезе дома: номер = пункт списка справа. Координаты в % от кадра usage-house.jpg -->
+        <figure class="ph usage__media">
+          <img src="assets/photos/usage-house.jpg" alt="Разрез дома: где работает изоляция из сшитого пенополиэтилена" loading="lazy">
           <button class="pin" type="button" data-u="1" style="left:78%;top:22%" aria-label="Пункт 1">1</button>
           <button class="pin" type="button" data-u="2" style="left:40%;top:61%" aria-label="Пункт 2">2</button>
           <button class="pin" type="button" data-u="3" style="left:34%;top:45%" aria-label="Пункт 3">3</button>
@@ -194,14 +182,14 @@
     </div>
   </section>
 
-  <!-- ══ Каталог: одна сетка карточек. Фото assets/catalog/NN-*.jpg 4:3; пока их нет — показывается фото со старого сайта ══ -->
+  <!-- ══ Каталог ══ -->
   <section class="sec catalog" id="catalog">
     <div class="container">
       <h2 class="sec__title">Наша продукция</h2>
       <div class="catalog__grid">
 
         <article class="card card--wide">
-          <figure class="ph card__media" data-gallery="01-izolon-ppe"><img src="assets/catalog/01-izolon-ppe.jpg" data-fallback="assets/src/old-site/catalog/01-izolon-ppe/1.jpg" alt="ИЗОЛОН ППЭ в рулоне" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="01-izolon-ppe"><img src="assets/catalog/01-izolon-ppe.jpg" alt="ИЗОЛОН ППЭ в рулоне" loading="lazy"></figure>
           <h3 class="card__title">ИЗОЛОН ППЭ</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 1 до 50 мм</dd></div>
@@ -215,7 +203,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="02-izolontape"><img src="assets/catalog/02-izolontape.jpg" data-fallback="assets/src/old-site/catalog/02-izolontape/3.jpg" alt="Изолонтейп ППЭ" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="02-izolontape"><img src="assets/catalog/02-izolontape.jpg" alt="Изолонтейп ППЭ" loading="lazy"></figure>
           <h3 class="card__title">Изолонтейп ППЭ</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 2 до 10 мм</dd></div>
@@ -229,7 +217,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="03-isofom"><img src="assets/catalog/03-isofom.jpg" data-fallback="assets/src/old-site/catalog/03-isofom/3.jpg" alt="ИЗОФОМ в рулонах" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="03-isofom"><img src="assets/catalog/03-isofom.jpg" alt="ИЗОФОМ в рулонах" loading="lazy"></figure>
           <h3 class="card__title">ИЗОФОМ ППЭ</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 2 до 50 мм</dd></div>
@@ -243,7 +231,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="04-isofom-premium"><img src="assets/catalog/04-isofom-premium.jpg" data-fallback="assets/src/old-site/catalog/04-isofom-premium/1.jpg" alt="ИЗОФОМ ППЭ Премиум" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="04-isofom-premium"><img src="assets/catalog/04-isofom-premium.jpg" alt="ИЗОФОМ ППЭ Премиум" loading="lazy"></figure>
           <h3 class="card__title">ИЗОФОМ ППЭ Премиум</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 2 до 50 мм</dd></div>
@@ -257,7 +245,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="05-tube-insulation"><img src="assets/catalog/05-tube-insulation.jpg" data-fallback="assets/src/old-site/catalog/05-tube-insulation/2.jpg" alt="Трубная изоляция из пенополиэтилена" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="05-tube-insulation"><img src="assets/catalog/05-tube-insulation.jpg" alt="Трубная изоляция из пенополиэтилена" loading="lazy"></figure>
           <h3 class="card__title">Стыковая и трубная изоляция</h3>
           <dl class="card__specs">
             <div><dt>Диаметр</dt><dd>от 1 до 50 мм</dd></div>
@@ -271,7 +259,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="06-folgoizolon"><img src="assets/catalog/06-folgoizolon.jpg" data-fallback="assets/src/old-site/catalog/06-folgoizolon/3.jpg" alt="Фольгоизолон ППЭ в рулоне" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="06-folgoizolon"><img src="assets/catalog/06-folgoizolon.jpg" alt="Фольгоизолон ППЭ в рулоне" loading="lazy"></figure>
           <h3 class="card__title">Фольгоизолон ППЭ</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 2 до 10 мм</dd></div>
@@ -285,7 +273,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="07-mats-sheets"><img src="assets/catalog/07-mats-sheets.jpg" data-fallback="assets/src/old-site/catalog/07-mats-sheets/2.jpg" alt="Изолон ППЭ маты-листы" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="07-mats-sheets"><img src="assets/catalog/07-mats-sheets.jpg" alt="Изолон ППЭ маты-листы" loading="lazy"></figure>
           <h3 class="card__title">Изолон ППЭ маты-листы</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 15 до 50 мм</dd></div>
@@ -298,7 +286,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="08-damper-tape"><img src="assets/catalog/08-damper-tape.jpg" data-fallback="assets/src/old-site/catalog/08-damper-tape/1.jpg" alt="Лента демпферная уплотнительная" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="08-damper-tape"><img src="assets/catalog/08-damper-tape.jpg" alt="Лента демпферная уплотнительная" loading="lazy"></figure>
           <h3 class="card__title">Лента демпферная уплотнительная</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 2 до 10 мм</dd></div>
@@ -310,7 +298,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="09-podlozhka-pgp"><img src="assets/catalog/09-podlozhka-pgp.jpg" alt="Подложка под ПГП — рулон зелёной ленты ИЗОФОМ" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="09-podlozhka-pgp" data-gallery-count="3"><img src="assets/catalog/09-podlozhka-pgp.jpg" alt="Подложка под ПГП — рулон зелёной ленты ИЗОФОМ" loading="lazy"></figure>
           <h3 class="card__title">Подложка под ПГП</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>6 мм</dd></div>
@@ -323,7 +311,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="10-vomlex-npe"><img src="assets/catalog/10-vomlex-npe.jpg" data-fallback="assets/src/old-site/catalog/10-vomlex-npe/2.jpg" alt="Вомлекс НПЭ в рулоне" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="10-vomlex-npe"><img src="assets/catalog/10-vomlex-npe.jpg" alt="Вомлекс НПЭ в рулоне" loading="lazy"></figure>
           <h3 class="card__title">Вомлекс НПЭ <span>(газонаполненный пенополиэтилен)</span></h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 1 до 50 мм</dd></div>
@@ -337,7 +325,7 @@
         </article>
 
         <article class="card">
-          <figure class="ph card__media" data-gallery="11-eva"><img src="assets/catalog/11-eva.jpg" data-fallback="assets/src/old-site/catalog/11-eva/3.jpg" alt="ЭВА листовой в базовых цветах" loading="lazy" onerror="ph(this)"></figure>
+          <figure class="ph card__media" data-gallery="11-eva"><img src="assets/catalog/11-eva.jpg" alt="ЭВА листовой в базовых цветах" loading="lazy"></figure>
           <h3 class="card__title">ЭВА листовой</h3>
           <dl class="card__specs">
             <div><dt>Толщина</dt><dd>от 2,5 до 10 мм</dd></div>
@@ -346,15 +334,14 @@
             <div><dt>Структура</dt><dd>гладкий и с тиснением</dd></div>
             <div><dt>Базовые цвета</dt><dd>белый, черный, бежевый +14 цветов под заказ</dd></div>
           </dl>
-          <div class="card__foot"><p class="card__price"><span>от</span> 179 <small>₽/м²</small></p><button class="pill pill--ink" type="button" data-order="ЭВА листовой">Заказать</button></div>
+          <div class="card__foot"><p class="card__price"><span>от</span> 179 <small>руб/м²</small></p><button class="pill pill--ink" type="button" data-order="ЭВА листовой">Заказать</button></div>
         </article>
-
 
       </div>
     </div>
   </section>
 
-  <!-- ══ Лид-форма «Если вы не знаете…» (со старого сайта, между каталогом и сертификатами) ══ -->
+  <!-- ══ Лид-форма ══ -->
   <section class="sec sec--ink lead" id="help">
     <div class="cut__layers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="container lead__grid">
@@ -368,8 +355,7 @@
         </form>
         <p class="lead__call">Позвоните нам <a href="tel:+74991366263">+7 (499) 136-62-63</a></p>
       </div>
-      <!-- Фото: assets/photos/help-samples.jpg 4:3 (промпт в PHOTO-PROMPTS-BLOCKS.md) -->
-      <div class="lead__visual"><svg class="rings rings--lead" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="88" class="r2"/><circle cx="100" cy="100" r="81" class="r3"/><circle cx="100" cy="100" r="75" class="r4"/></svg><figure class="ph lead__media" data-file="photos/help-samples.jpg"><img src="assets/photos/help-samples.jpg" alt="Образцы материалов" loading="lazy" onerror="ph(this)"></figure></div>
+      <div class="lead__visual"><svg class="rings rings--lead" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="88" class="r2"/><circle cx="100" cy="100" r="81" class="r3"/><circle cx="100" cy="100" r="75" class="r4"/></svg><figure class="ph lead__media"><img src="assets/photos/help-samples.jpg" alt="Образцы материалов" loading="lazy"></figure></div>
     </div>
   </section>
 
@@ -392,9 +378,8 @@
   <section class="sec benefits" id="benefits">
     <div class="container">
       <h2 class="sec__title">Сотрудничая с нами, Вы&nbsp;получите высокий уровень сервиса!</h2>
-      <!-- Склад на всю ширину, поверх — сплошная плашка с 8 пунктами -->
       <div class="benefits__band">
-        <figure class="ph benefits__media" data-file="photos/benefits-stock.jpg"><img src="assets/photos/benefits-stock.jpg" alt="Склад: рулоны пенополиэтилена на стеллажах" loading="lazy" onerror="ph(this)"></figure>
+        <figure class="ph benefits__media"><img src="assets/photos/benefits-stock.jpg" alt="Склад: рулоны пенополиэтилена на стеллажах" loading="lazy"></figure>
         <div class="benefits__panel">
           <div class="benefit"><svg><use href="#i-stock"/></svg><p>товар всегда в наличии</p></div>
           <div class="benefit"><svg><use href="#i-clock"/></svg><p>отгрузка в течение часа</p></div>
@@ -415,7 +400,7 @@
     <div class="container steps__grid">
       <div class="steps__head">
         <h2 class="sec__title">Этапы взаимодействия</h2>
-        <figure class="ph steps__media" data-file="photos/steps-shipping.jpg"><img src="assets/photos/steps-shipping.jpg" alt="Отгрузка рулонов со склада" loading="lazy" onerror="ph(this)"></figure>
+        <figure class="ph steps__media"><img src="assets/photos/steps-shipping.jpg" alt="Отгрузка рулонов со склада" loading="lazy"></figure>
       </div>
       <div>
         <ol class="steps__list">
@@ -433,7 +418,6 @@
   <section class="sec discount" id="discount">
     <div class="container">
       <div class="discount__box">
-        <!-- Мотив «торца рулона» с первого экрана -->
         <svg class="rings rings--discount" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="88" class="r2"/><circle cx="100" cy="100" r="81" class="r3"/><circle cx="100" cy="100" r="75" class="r4"/></svg>
         <div class="discount__text">
           <h2 class="sec__title">Получите лучшие цены и скидку</h2>
@@ -467,7 +451,7 @@
       </div>
     </div>
   </section>
-  <!-- ══ SEO-текст со старого сайта (на старом его перекрывала вторая карта). Свёрнут, раскрывается кнопкой ══ -->
+  <!-- ══ О материалах ══ -->
   <section class="sec seo" id="about">
     <div class="container seo__grid">
       <div class="seo__text" id="seo-text">
@@ -488,8 +472,6 @@
   <a class="pill pill--accent" href="#discount" data-order="">Оформить заказ</a>
 </div>
 
-
-<!-- Кнопка «наверх» — мини-«торец рулона», появляется после первого экрана -->
 <button class="to-top" type="button" aria-label="Наверх">
   <svg class="rings to-top__rings" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" class="r1"/><circle cx="100" cy="100" r="88" class="r2"/><circle cx="100" cy="100" r="81" class="r3"/><circle cx="100" cy="100" r="75" class="r4"/></svg>
   <svg class="to-top__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
@@ -507,7 +489,6 @@
       </div>
       <button class="pill pill--line-light" type="button" data-modal="callback">Заказать звонок</button>
     </div>
-    <!-- Документы по персональным данным — файлы лежат на старом сайте izolon-moskva.ru -->
     <nav class="footer__docs" aria-label="Документы">
       <a href="https://izolon-moskva.ru/%D0%9F%D0%BE%D0%BB%D0%B8%D1%82%D0%B8%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B8%D0%B4%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%9E%D0%9E%D0%9E%20%D0%9F%D0%9A%20%D0%A1%D0%91%D0%90.pdf" target="_blank" rel="noopener">Политика конфиденциальности ООО ПК СБА</a>
       <a href="https://izolon-moskva.ru/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20%D0%BF%D0%B5%D1%80%D1%81.%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%BC%D0%B8%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%D1%85.pdf" target="_blank" rel="noopener">Регламент работы с перс. данными на сайтах</a>
@@ -516,7 +497,7 @@
       <a href="https://izolon-moskva.ru/%D0%A1%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%BA%D1%83%20%D0%BF%D0%B5%D1%80%D1%81%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%20%D0%9E%D0%9E%D0%9E%20%D0%9F%D0%9A%20%D0%A1%D0%91%D0%90%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.pdf" target="_blank" rel="noopener">Согласие на обработку персональных данных ООО ПК СБА для сайта</a>
       <a href="https://izolon-moskva.ru/%D0%A1%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%8B%20%D0%9E%D0%9E%D0%9E%20%D0%9F%D0%9A%20%D0%A1%D0%91%D0%90.pdf" target="_blank" rel="noopener">Согласие на получение рекламы ООО ПК СБА</a>
       <a href="https://izolon-moskva.ru/%D0%A1%D0%BE%D0%B3%D0%BB%D0%B0%D1%81%D0%B8%D0%B5%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%83%20%D0%B4%D0%BB%D1%8F%20%D1%84%D0%B8%D0%B7.%D0%BB%D0%B8%D1%86%20%28%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%20%D0%B8%20%D0%B8%D0%BD%D1%8B%D1%85%29%20%D0%BD%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0.doc" target="_blank" rel="noopener">Согласие на рекламу для физ. лиц</a>
-      <a href="https://izolon-moskva.ru/%D0%A3%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D0%BC%D0%BD%D0%B4%D0%B7%D0%BE%D1%80%20%D0%9E%D0%9E%D0%9E%20%D0%9F%D0%9A%20%D0%A1%D0%91%D0%90.pdf" target="_blank" rel="noopener">Уведомление в Роскомндзор ООО ПК СБА</a>
+      <a href="https://izolon-moskva.ru/%D0%A3%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B2%20%D0%A0%D0%BE%D1%81%D0%BA%D0%BE%D0%BC%D0%BD%D0%B4%D0%B7%D0%BE%D1%80%20%D0%9E%D0%9E%D0%9E%20%D0%9F%D0%9A%20%D0%A1%D0%91%D0%90.pdf" target="_blank" rel="noopener">Уведомление в Роскомнадзор ООО ПК СБА</a>
     </nav>
     <div class="footer__bottom">
       <p class="footer__copy">© 2026 г. Все права защищены. Любое неразрешенное копирование материалов этого сайта запрещено.</p>
@@ -528,7 +509,7 @@
   </div>
 </footer>
 
-<!-- ══ Модальные окна (тексты со старого сайта) ══ -->
+<!-- ══ Модальные окна ══ -->
 <dialog class="modal" id="modal-callback">
   <button class="modal__close" type="button" data-close aria-label="Закрыть">×</button>
   <h2 class="modal__title">Заказать обратный звонок</h2>
@@ -595,7 +576,7 @@
   <p class="lightbox__count" hidden></p>
 </dialog>
 
-<!-- ══ Иконки (свои, линейные, 24×24) ══ -->
+<!-- ══ Иконки ══ -->
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="i-build" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
   <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M2.5 17.5v-9a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 .8l.5 2.4c2.4 1.3 5.3 1.9 8.2 2.2a4 4 0 0 1 3.7 4v.6a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1z"/><path d="M2.5 15.5h19M10 11.3l1.2-1.6M13 12.2l1.2-1.6"/></symbol>
@@ -618,15 +599,10 @@
   <symbol id="i-oil" viewBox="0 0 24 24"><path d="M12 2.5S5.5 9.6 5.5 14a6.5 6.5 0 0 0 13 0c0-4.4-6.5-11.5-6.5-11.5Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></symbol>
   <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M8 11h8M4 13a8 8 0 0 0 16 0M4 13l-1.5 1.5M4 13l1.5 1.5M20 13l-1.5 1.5M20 13l1.5 1.5"/></symbol>
   <symbol id="i-tape" viewBox="0 0 24 24"><circle cx="10" cy="11" r="7"/><circle cx="10" cy="11" r="2.5"/><path d="M10 18h11v-3"/></symbol>
-  <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M2 8h9a3 3 0 0 1 3 3v11M2 14h5a1 1 0 0 1 1 1v7"/><path d="M2 6v10M12 22h8"/></symbol>
   <symbol id="i-case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><rect x="5" y="11" width="6" height="6" rx="1"/><circle cx="16.5" cy="14" r="2.5"/></symbol>
-  <symbol id="i-floor" viewBox="0 0 24 24"><path d="M2 20h20M2 16h20M5 16v4M10 16v4M15 16v4M20 16v4"/><path d="M4 12c2-2 4 2 6 0s4 2 6 0 4 2 4 0"/></symbol>
-  <symbol id="i-wall" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M3 15h18M9 3v6M15 9v6M9 15v6"/></symbol>
-  <symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 12 12 3l10 9"/><path d="M5 10v11h14V10"/><path d="M4.5 14.5 12 8l7.5 6.5"/></symbol>
-  <symbol id="i-window" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="1"/><rect x="7" y="5" width="10" height="14" rx=".5"/><path d="M12 5v14M7 12h10"/></symbol>
   <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5zM3 7.5 12 12l9-4.5M12 12v9"/></symbol>
 </svg>
 
-<script src="script.js?v=1"></script>
+<script src="script.js?v=2" defer></script>
 </body>
 </html>
