@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://izolon-moskva.ru/articles/chem-otlichaetsya-izolon-300-ot-izolona-500/">
 <meta property="og:image" content="https://izolon-moskva.ru/assets/articles/izolon-300-500.jpg">
 <meta property="article:published_time" content="2026-11-28">
-<link rel="stylesheet" href="styles.css?v=30">
+<link rel="stylesheet" href="styles.css?v=31">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -335,12 +335,16 @@
     </section>
 
     <!-- ══ Читайте также (опциональный) ══ -->
-    <section class="sec related-articles">
+    <section class="sec related-articles" data-carousel>
       <div class="container">
         <div class="sec__head">
           <h2 class="sec__title">Читайте также</h2>
+          <div class="carousel__nav">
+            <button class="carousel__btn" type="button" data-dir="-1" aria-label="Предыдущие статьи"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carousel__btn" type="button" data-dir="1" aria-label="Следующие статьи"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
-        <div class="articles__grid">
+        <div class="articles__grid" data-carousel-track>
           <article class="acard">
             <a class="ph acard__media" href="article.html"><picture><source srcset="assets/catalog/07-mats-sheets.webp" type="image/webp"><img src="assets/catalog/07-mats-sheets.jpg" alt="Стопка листов вспененного полиэтилена разной толщины" width="1000" height="750" loading="lazy" decoding="async"></picture></a>
             <div class="acard__body">
@@ -367,6 +371,26 @@
               <time class="acard__date" datetime="2026-11-04">4 ноября 2026</time>
               <h3 class="acard__title"><a href="article.html">Сшитый и&nbsp;несшитый пенополиэтилен: в&nbsp;чём разница</a></h3>
               <p class="acard__excerpt">Объясняем различия между ППЭ и НПЭ по структуре ячеек, свойствам и областям применения.</p>
+              <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+
+          <article class="acard">
+            <a class="ph acard__media" href="article.html"><picture><source srcset="assets/hero-2.webp" type="image/webp"><img src="assets/hero-2.jpg" alt="Рулоны фольгированного Изолона на складе" width="1600" height="800" loading="lazy" decoding="async"></picture></a>
+            <div class="acard__body">
+              <time class="acard__date" datetime="2026-11-10">10 ноября 2026</time>
+              <h3 class="acard__title"><a href="article.html">Фольгированный Изолон: свойства и&nbsp;применение</a></h3>
+              <p class="acard__excerpt">Рассматриваем особенности фольгированного ППЭ, теплоотражающие свойства и&nbsp;сферы применения.</p>
+              <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </article>
+
+          <article class="acard">
+            <a class="ph acard__media" href="article.html"><picture><source srcset="assets/articles/auto-shumoizolyaciya.webp" type="image/webp"><img src="assets/articles/auto-shumoizolyaciya.jpg" alt="Шумоизоляция двери автомобиля сшитым пенополиэтиленом" width="1280" height="720" loading="lazy" decoding="async"></picture></a>
+            <div class="acard__body">
+              <time class="acard__date" datetime="2026-10-29">29 октября 2026</time>
+              <h3 class="acard__title"><a href="article.html">Изолон для шумоизоляции автомобиля</a></h3>
+              <p class="acard__excerpt">Как применяют сшитый пенополиэтилен в&nbsp;салоне и&nbsp;дверях авто и&nbsp;какие свойства важны.</p>
               <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
             </div>
           </article>
@@ -515,6 +539,6 @@
   <p class="lightbox__count" hidden></p>
 </dialog>
 
-<script src="script.js?v=4" defer></script>
+<script src="script.js?v=5" defer></script>
 </body>
 </html>

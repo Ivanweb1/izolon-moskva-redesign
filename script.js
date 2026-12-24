@@ -279,6 +279,38 @@
     });
   }
 
+  // ── Горизонтальный слайдер статей («Читайте также») ──
+  document.querySelectorAll('[data-carousel]').forEach(sec => {
+    const track = sec.querySelector('[data-carousel-track]');
+    const prev = sec.querySelector('[data-dir="-1"]');
+    const next = sec.querySelector('[data-dir="1"]');
+    if (!track || !prev || !next) return;
+
+    const updateBtns = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    };
+
+    const step = () => {
+      const card = track.querySelector('.acard');
+      if (!card) return track.clientWidth * 0.85;
+      const gap = parseFloat(getComputedStyle(track).gap) || 16;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    prev.addEventListener('click', () => {
+      track.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    next.addEventListener('click', () => {
+      track.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    track.addEventListener('scroll', updateBtns, { passive: true });
+    window.addEventListener('resize', updateBtns, { passive: true });
+    updateBtns();
+  });
+
   // ── Появления при прокрутке ──
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const groups = [
@@ -286,7 +318,7 @@
       '.catalog__grid .card', '.lead__body', '.lead__visual', '.certs__row a', '.benefits__band',
       '.benefit', '.steps__media', '.steps__list li', '.steps__cta', '.discount__box',
       '.contacts__info', '.contacts__map', '.seo__grid', '.spheres__grid', '.build-intro__text',
-      '.build-gallery__item', '.use-row', '.quality__box', '.acard', '.article-cta'
+      '.build-gallery__item', '.use-row', '.quality__box', '.articles-home .acard', '.articles-list .acard', '.article-cta'
     ];
     const revealEls = [];
     groups.forEach(sel => {
