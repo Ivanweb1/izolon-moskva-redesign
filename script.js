@@ -154,14 +154,19 @@
   // ── Каталог: галерея миниатюр + просмотр в лайтбоксе ──
   document.querySelectorAll('[data-gallery]').forEach(fig => {
     const main = fig.querySelector('img');
+    const mainSource = fig.querySelector('picture source[type="image/webp"]');
     const key = fig.dataset.gallery;
     const count = Math.max(1, parseInt(fig.dataset.galleryCount, 10) || 5);
     const titleEl = fig.closest('.card')?.querySelector('.card__title');
     const title = titleEl ? titleEl.firstChild.textContent.trim() : '';
 
-    const list = [{ src: main.getAttribute('src'), alt: `${title} — фото 1` }];
+    const mainSrc = main.getAttribute('src') || '';
+    const baseDir = mainSrc.includes('/') ? mainSrc.slice(0, mainSrc.lastIndexOf('/') + 1) : 'assets/catalog/';
+    const toWebp = p => p.replace(/\.jpe?g$/i, '.webp');
+    const list = [{ src: mainSrc, webp: toWebp(mainSrc), alt: `${title} — фото 1` }];
     for (let n = 2; n <= count; n++) {
-      list.push({ src: `assets/catalog/${key}-${n}.jpg`, alt: `${title} — фото ${n}` });
+      const jpg = `${baseDir}${key}-${n}.jpg`;
+      list.push({ src: jpg, webp: `${baseDir}${key}-${n}.webp`, alt: `${title} — фото ${n}` });
     }
 
     let cur = 0;
@@ -170,6 +175,7 @@
 
     const setPhoto = i => {
       cur = i;
+      if (mainSource) mainSource.srcset = list[i].webp;
       main.src = list[i].src;
       btns.forEach((btn, k) => btn.classList.toggle('is-on', k === i));
     };
@@ -181,8 +187,10 @@
       btn.setAttribute('aria-label', 'Фото ' + (i + 1));
 
       const img = document.createElement('img');
-      img.src = item.src;
+      img.src = item.webp;
       img.alt = '';
+      img.width = 46;
+      img.height = 46;
       img.loading = 'lazy';
       img.decoding = 'async';
       img.onerror = () => { btn.remove(); item.dead = true; };
@@ -200,13 +208,14 @@
 
     fig.append(thumbs, zoom);
     fig.addEventListener('click', () => {
-      const live = list.filter(x => !x.dead);
-      showLightbox(live, Math.max(0, live.indexOf(list[cur])));
+      const live = list.filter(x => !x.dead).map(x => ({ src: x.webp, alt: x.alt }));
+      const idx = Math.max(0, list.filter(x => !x.dead).indexOf(list[cur]));
+      showLightbox(live, idx);
     });
   });
 
   // ── Кнопка «наверх» и подсветка кнопки в шапке после первого экрана ──
-  const hero = document.querySelector('.hero, .page-hero');
+  const hero = document.querySelector('.hero, .page-hero, .page-head');
   const toTop = document.querySelector('.to-top');
   if (hero && toTop && header && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -232,6 +241,44 @@
     });
   }
 
+  // ── Оглавление статьи: свёрнуто на мобильном, подсветка активного раздела ──
+  const toc = document.querySelector('.toc');
+  if (toc) {
+    const mqToc = matchMedia('(max-width: 1100px)');
+    const syncToc = () => { toc.open = !mqToc.matches; };
+    syncToc();
+    mqToc.addEventListener('change', syncToc);
+
+    const tocSummary = toc.querySelector('.toc__summary');
+    if (tocSummary) {
+      tocSummary.addEventListener('click', e => {
+        if (!mqToc.matches) e.preventDefault();
+      });
+    }
+
+    const tocLinks = [...toc.querySelectorAll('.toc__list a[href^="#"]')];
+    const tocTargets = tocLinks
+      .map(link => ({ link, el: document.getElementById(link.getAttribute('href').slice(1)) }))
+      .filter(item => item.el);
+
+    if (tocTargets.length && 'IntersectionObserver' in window) {
+      const setTocActive = id => {
+        tocTargets.forEach(({ link, el }) => link.classList.toggle('is-active', el.id === id));
+      };
+      const tocIo = new IntersectionObserver(entries => {
+        const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setTocActive(visible[0].target.id);
+      }, { rootMargin: '-96px 0px -65% 0px' });
+      tocTargets.forEach(({ el }) => tocIo.observe(el));
+    }
+
+    tocLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (mqToc.matches) toc.open = false;
+      });
+    });
+  }
+
   // ── Появления при прокрутке ──
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const groups = [
@@ -239,7 +286,7 @@
       '.catalog__grid .card', '.lead__body', '.lead__visual', '.certs__row a', '.benefits__band',
       '.benefit', '.steps__media', '.steps__list li', '.steps__cta', '.discount__box',
       '.contacts__info', '.contacts__map', '.seo__grid', '.spheres__grid', '.build-intro__text',
-      '.build-gallery__item', '.use-row', '.quality__box'
+      '.build-gallery__item', '.use-row', '.quality__box', '.acard', '.article-cta'
     ];
     const revealEls = [];
     groups.forEach(sel => {
@@ -281,9 +328,9 @@
     const nav = document.querySelector('.slider__nav');
     const dotsBox = nav?.querySelector('.slider__dots');
     const extraSlides = [
-      { src: 'assets/hero-2.jpg', alt: 'Фольгированный пенополиэтилен в рулонах' },
-      { src: 'assets/hero-3.jpg', alt: 'Маты-листы ИЗОЛОН разной толщины' },
-      { src: 'assets/hero-4.jpg', alt: 'Листовой ЭВА в базовых цветах' },
+      { src: 'assets/hero-2.webp', alt: 'Фольгированный пенополиэтилен в рулонах' },
+      { src: 'assets/hero-3.webp', alt: 'Маты-листы ИЗОЛОН разной толщины' },
+      { src: 'assets/hero-4.webp', alt: 'Листовой ЭВА в базовых цветах' },
     ];
 
     extraSlides.forEach(s => {
