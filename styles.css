@@ -631,7 +631,7 @@ select.field { appearance: none; padding-right: 44px; background: var(--white) u
 
 .page-head { padding: 48px 0 0; }
 .page-head__title { margin: 20px 0 0; max-width: 900px; font-weight: 700; font-size: clamp(34px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -.03em; color: var(--ink); }
-.page-head__lead { margin: 18px 0 0; max-width: 760px; font-size: 18px; line-height: 1.6; color: var(--muted); }
+.page-head__lead { margin: 18px 0 0; max-width: 960px; font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: balance; }
 
 /* Опциональная навигация по рубрикам для будущего расширения */
 .articles-rubrics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
@@ -763,6 +763,8 @@ a.pagination__item:hover { border-color: var(--brand); color: var(--brand); }
 .article-cta .pill { flex-shrink: 0; }
 .rings--cta { position: absolute; z-index: -1; width: 380px; height: 380px; right: -100px; top: -120px; opacity: .5; }
 .related-articles { padding: 88px 0 0; }
+.articles__foot { margin-top: 32px; }
+.articles__foot .pill { height: 52px; padding: 0 32px; }
 
 /* ════════════ Адаптив ════════════ */
 @media (min-width: 1101px) {
@@ -985,11 +987,11 @@ a.pagination__item:hover { border-color: var(--brand); color: var(--brand); }
   .page-head__lead { font-size: 16px; margin-top: 12px; }
   .articles-list { padding-top: 28px; }
   .pagination { margin-top: 32px; }
-  .article-head { padding: 24px 0 0; }
-  .article-head__title { font-size: 28px; margin-top: 14px; }
-  .article-meta { gap: 8px 16px; margin-top: 14px; font-size: 13px; }
-  .article-head__lead { font-size: 16.5px; margin-top: 16px; }
-  .article-body { padding: 24px 0 56px; }
+  .article-head { padding: 32px 0 0; }
+  .article-head__title { font-size: 28px; line-height: 1.16; margin-top: 22px; }
+  .article-meta { gap: 10px 18px; margin-top: 20px; font-size: 13.5px; }
+  .article-head__lead { font-size: 16.5px; line-height: 1.65; margin-top: 24px; }
+  .article-body { padding: 32px 0 64px; }
   .article-cover { border-radius: 14px; }
   .prose { font-size: 16px; line-height: 1.65; }
   .prose h2 { margin: 32px 0 12px; font-size: 23px; }
@@ -999,6 +1001,18 @@ a.pagination__item:hover { border-color: var(--brand); color: var(--brand); }
   .article-cta { padding: 28px 20px; border-radius: 20px; }
   .article-cta .pill { width: 100%; height: 54px; }
   .rings--cta { width: 240px; height: 240px; right: -80px; top: -80px; }
+  .related-articles .articles__grid {
+    display: flex; gap: 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    margin: 0 -16px; padding: 2px 16px 14px;
+    scrollbar-width: thin; scrollbar-color: var(--brand) var(--line);
+  }
+  .related-articles .articles__grid::-webkit-scrollbar { height: 4px; }
+  .related-articles .articles__grid::-webkit-scrollbar-track { background: var(--line); border-radius: 4px; margin: 0 16px; }
+  .related-articles .articles__grid::-webkit-scrollbar-thumb { background: var(--brand); border-radius: 4px; }
+  .related-articles .acard { flex: 0 0 82%; scroll-snap-align: start; scroll-margin-left: 16px; }
+  .articles__foot { margin-top: 20px; }
+  .articles__foot .pill { width: 100%; height: 52px; }
   .footer__nav { gap: 10px 20px; font-size: 14px; padding-bottom: 20px; margin-bottom: 20px; }
 }
 
