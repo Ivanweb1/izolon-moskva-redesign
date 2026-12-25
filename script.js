@@ -279,6 +279,44 @@
     });
   }
 
+  // ── Фильтрация статей по рубрикам (для демо-превью; на CMS заменяется серверными URL) ──
+  const rubricsNav = document.querySelector('[data-rubrics]');
+  if (rubricsNav) {
+    const links = [...rubricsNav.querySelectorAll('a[data-rubric]')];
+    const cards = [...document.querySelectorAll('.articles-list .acard[data-rubric]')];
+    const pager = document.querySelector('.articles-list .pagination');
+
+    const applyRubric = (slug, pushUrl) => {
+      const valid = links.some(a => a.dataset.rubric === slug) ? slug : 'all';
+      links.forEach(a => {
+        if (a.dataset.rubric === valid) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      cards.forEach(card => {
+        const show = valid === 'all' || card.dataset.rubric === valid;
+        card.hidden = !show;
+        if (show) card.classList.add('is-in');
+      });
+      if (pager) pager.hidden = valid !== 'all';
+      if (pushUrl && 'replaceState' in history) {
+        const url = new URL(location.href);
+        if (valid === 'all') url.searchParams.delete('rubric');
+        else url.searchParams.set('rubric', valid);
+        history.replaceState(null, '', url);
+      }
+    };
+
+    links.forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        applyRubric(a.dataset.rubric, true);
+      });
+    });
+
+    const initial = new URLSearchParams(location.search).get('rubric');
+    if (initial) applyRubric(initial, false);
+  }
+
   // ── Горизонтальный слайдер статей («Читайте также») ──
   document.querySelectorAll('[data-carousel]').forEach(sec => {
     const track = sec.querySelector('[data-carousel-track]');

@@ -20,7 +20,7 @@
 <meta property="og:description" content="Выбор, характеристики и применение вспененного полиэтилена в строительстве, упаковке и промышленности.">
 <meta property="og:url" content="https://izolon-moskva.ru/articles/">
 <meta property="og:image" content="https://izolon-moskva.ru/assets/articles/izolon-300-500.jpg">
-<link rel="stylesheet" href="styles.css?v=31">
+<link rel="stylesheet" href="styles.css?v=32">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -105,15 +105,13 @@
       </nav>
       <h1 class="page-head__title">Статьи</h1>
       <p class="page-head__lead">Выбор, характеристики и&nbsp;применение вспененного полиэтилена в&nbsp;строительстве, промышленности и&nbsp;упаковке. Помогаем разобраться в&nbsp;марках ИЗОЛОН, ИЗОФОМ и&nbsp;подобрать материал под&nbsp;задачу.</p>
-      <!--
-        Зарезервированный слот для компактной навигации по рубрикам при росте числа публикаций:
-        <nav class="articles-rubrics" aria-label="Рубрики">
-          <a href="/articles/" aria-current="page">Все статьи</a>
-          <a href="/articles/vidy-materialov/">Виды материалов</a>
-          <a href="/articles/vybor-i-harakteristiki/">Выбор и характеристики</a>
-          <a href="/articles/sfery-primeneniya/">Сферы применения</a>
-        </nav>
-      -->
+      <!-- ══ Рубрики (опциональный блок: можно закомментировать при переносе до роста числа статей) ══ -->
+      <nav class="articles-rubrics" aria-label="Рубрики" data-rubrics>
+        <a href="articles.html" data-rubric="all" aria-current="page">Все статьи <span>6</span></a>
+        <a href="articles.html?rubric=vidy-materialov" data-rubric="vidy-materialov">Виды материалов <span>2</span></a>
+        <a href="articles.html?rubric=vybor-i-harakteristiki" data-rubric="vybor-i-harakteristiki">Выбор и характеристики <span>2</span></a>
+        <a href="articles.html?rubric=sfery-primeneniya" data-rubric="sfery-primeneniya">Сферы применения <span>2</span></a>
+      </nav>
     </div>
   </section>
 
@@ -122,60 +120,78 @@
     <div class="container">
       <div class="articles__grid">
 
-        <article class="acard">
+        <article class="acard" data-rubric="vybor-i-harakteristiki">
           <a class="ph acard__media" href="article.html"><picture><source srcset="assets/articles/izolon-300-500.webp" type="image/webp"><img src="assets/articles/izolon-300-500.jpg" alt="Сравнение рулонов и листов Изолон 300 и Изолон 500" width="1280" height="720" fetchpriority="high"></picture></a>
           <div class="acard__body">
-            <time class="acard__date" datetime="2026-11-28">28 ноября 2026</time>
+            <div class="acard__meta">
+              <span class="acard__rubric">Выбор и характеристики</span>
+              <time class="acard__date" datetime="2026-11-28">28 ноября 2026</time>
+            </div>
             <h2 class="acard__title"><a href="article.html">Чем отличается Изолон 300 от&nbsp;Изолона 500</a></h2>
             <p class="acard__excerpt">Сравниваем структуру, плотность, эластичность и&nbsp;области применения Изолона 300 и&nbsp;Изолона 500, чтобы помочь выбрать материал под вашу задачу.</p>
             <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
 
-        <article class="acard">
+        <article class="acard" data-rubric="vybor-i-harakteristiki">
           <a class="ph acard__media" href="article.html"><picture><source srcset="assets/catalog/07-mats-sheets.webp" type="image/webp"><img src="assets/catalog/07-mats-sheets.jpg" alt="Стопка листов вспененного полиэтилена разной толщины" width="1000" height="750" loading="lazy" decoding="async"></picture></a>
           <div class="acard__body">
-            <time class="acard__date" datetime="2026-11-22">22 ноября 2026</time>
+            <div class="acard__meta">
+              <span class="acard__rubric">Выбор и характеристики</span>
+              <time class="acard__date" datetime="2026-11-22">22 ноября 2026</time>
+            </div>
             <h2 class="acard__title"><a href="article.html">Как выбрать толщину вспененного полиэтилена</a></h2>
             <p class="acard__excerpt">Разбираем, от&nbsp;чего зависит подбор толщины ППЭ, как она влияет на&nbsp;теплоизоляцию, амортизацию и&nbsp;защиту конструкций.</p>
             <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
 
-        <article class="acard">
+        <article class="acard" data-rubric="sfery-primeneniya">
           <a class="ph acard__media" href="article.html"><picture><source srcset="assets/articles/lozhementy.webp" type="image/webp"><img src="assets/articles/lozhementy.jpg" alt="Защитный кейс с вырезным ложементом из пенополиэтилена" width="1280" height="720" loading="lazy" decoding="async"></picture></a>
           <div class="acard__body">
-            <time class="acard__date" datetime="2026-11-15">15 ноября 2026</time>
+            <div class="acard__meta">
+              <span class="acard__rubric">Сферы применения</span>
+              <time class="acard__date" datetime="2026-11-15">15 ноября 2026</time>
+            </div>
             <h2 class="acard__title"><a href="article.html">Какой материал выбрать для изготовления ложементов</a></h2>
             <p class="acard__excerpt">Рассказываем, какой пенополиэтилен подходит для защитных ложементов, на&nbsp;что обратить внимание при выборе плотности и&nbsp;жёсткости.</p>
             <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
 
-        <article class="acard">
+        <article class="acard" data-rubric="vidy-materialov">
           <a class="ph acard__media" href="article.html"><picture><source srcset="assets/hero-2.webp" type="image/webp"><img src="assets/hero-2.jpg" alt="Рулоны фольгированного Изолона на складе" width="1600" height="800" loading="lazy" decoding="async"></picture></a>
           <div class="acard__body">
-            <time class="acard__date" datetime="2026-11-10">10 ноября 2026</time>
+            <div class="acard__meta">
+              <span class="acard__rubric">Виды материалов</span>
+              <time class="acard__date" datetime="2026-11-10">10 ноября 2026</time>
+            </div>
             <h2 class="acard__title"><a href="article.html">Фольгированный Изолон: свойства и&nbsp;применение</a></h2>
             <p class="acard__excerpt">Рассматриваем особенности фольгированного ППЭ, теплоотражающие свойства, отличия от&nbsp;обычного материала и&nbsp;основные сферы применения.</p>
             <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
 
-        <article class="acard">
+        <article class="acard" data-rubric="vidy-materialov">
           <a class="ph acard__media" href="article.html"><picture><source srcset="assets/photos/help-samples.webp" type="image/webp"><img src="assets/photos/help-samples.jpg" alt="Образцы сшитого и несшитого пенополиэтилена" width="1280" height="960" loading="lazy" decoding="async"></picture></a>
           <div class="acard__body">
-            <time class="acard__date" datetime="2026-11-04">4 ноября 2026</time>
+            <div class="acard__meta">
+              <span class="acard__rubric">Виды материалов</span>
+              <time class="acard__date" datetime="2026-11-04">4 ноября 2026</time>
+            </div>
             <h2 class="acard__title"><a href="article.html">Сшитый и&nbsp;несшитый пенополиэтилен: в&nbsp;чём разница</a></h2>
             <p class="acard__excerpt">Объясняем различия между ППЭ и&nbsp;НПЭ: особенности производства, отличия по&nbsp;структуре ячеек, сроку службы и&nbsp;назначению.</p>
             <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           </div>
         </article>
 
-        <article class="acard">
+        <article class="acard" data-rubric="sfery-primeneniya">
           <a class="ph acard__media" href="article.html"><picture><source srcset="assets/articles/auto-shumoizolyaciya.webp" type="image/webp"><img src="assets/articles/auto-shumoizolyaciya.jpg" alt="Шумоизоляция двери автомобиля сшитым пенополиэтиленом" width="1280" height="720" loading="lazy" decoding="async"></picture></a>
           <div class="acard__body">
-            <time class="acard__date" datetime="2026-10-29">29 октября 2026</time>
+            <div class="acard__meta">
+              <span class="acard__rubric">Сферы применения</span>
+              <time class="acard__date" datetime="2026-10-29">29 октября 2026</time>
+            </div>
             <h2 class="acard__title"><a href="article.html">Изолон для шумоизоляции автомобиля</a></h2>
             <p class="acard__excerpt">Разбираем, как применяют сшитый пенополиэтилен в&nbsp;салоне и&nbsp;дверях автомобиля и&nbsp;какие свойства материала важны для акустического комфорта.</p>
             <a class="acard__more" href="article.html">Читать статью <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -336,6 +352,6 @@
   <p class="lightbox__count" hidden></p>
 </dialog>
 
-<script src="script.js?v=4" defer></script>
+<script src="script.js?v=6" defer></script>
 </body>
 </html>
