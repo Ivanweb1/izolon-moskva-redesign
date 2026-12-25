@@ -760,6 +760,26 @@ a.pagination__item:hover { border-color: var(--brand); color: var(--brand); }
 .prose__img:hover img { transform: scale(1.03); }
 .prose__figure figcaption { margin-top: 10px; font-size: 14px; line-height: 1.5; color: var(--muted); }
 
+/* Врезка «Материалы по теме» внутри текста статьи (после релевантного подраздела) */
+.prose-products {
+  margin: 36px 0; padding: 26px; border-radius: 20px;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.prose-products__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.prose .prose-products__title { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.prose .prose-products__head .articles__all { font-size: 14px; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid rgba(69,87,164,.25); }
+.prose .prose-products__head .articles__all:hover { color: var(--ink); border-color: var(--ink); }
+.prose-products__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.prose-products .card { padding: 12px 12px 20px; border-radius: 16px; border: 1px solid var(--line); }
+.prose-products .card__title { margin: 16px 8px 12px; font-size: 19px; line-height: 1.2; font-weight: 700; color: var(--ink); }
+.prose-products .card__specs { margin: 0 8px; }
+.prose-products .card__specs div { padding: 7px 0; font-size: 13.5px; gap: 12px; }
+.prose-products .card__foot { margin: 16px 8px 0; gap: 10px; }
+.prose-products .card__price { margin: 0; font-size: 24px; color: var(--ink); }
+.prose-products .card__price span, .prose-products .card__price small { font-size: 13.5px; }
+.prose-products .card__foot .pill { height: 40px; padding: 0 18px; font-size: 12px; }
+.prose-products .card__thumb { width: 38px; height: 38px; border-radius: 8px; }
+
 /* Коммерческие и связанные блоки на детальной странице */
 .related-products { padding: 88px 0 0; }
 .article-cta-sec { padding: 72px 0 0; }
@@ -1048,6 +1068,10 @@ a.pagination__item:hover { border-color: var(--brand); color: var(--brand); }
   .prose h3 { margin: 24px 0 10px; font-size: 19px; }
   .spec-table th, .spec-table td { padding: 11px 14px; font-size: 14px; }
   .callout { padding: 18px 20px; }
+  .prose-products { margin: 28px 0; padding: 20px 16px; border-radius: 16px; }
+  .prose-products__head { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
+  .prose .prose-products__title { font-size: 20px; }
+  .prose-products__grid { grid-template-columns: 1fr; }
   .article-cta { padding: 28px 20px; border-radius: 20px; }
   .article-cta .pill { width: 100%; height: 54px; }
   .rings--cta { width: 240px; height: 240px; right: -80px; top: -80px; }
